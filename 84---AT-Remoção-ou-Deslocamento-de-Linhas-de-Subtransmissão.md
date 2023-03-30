@@ -5,30 +5,37 @@
 
 ##  1.2 Escolher Serviço 
 
-*O frontend irá selecionar o serviço que deseja realizar, neste caso será alimentado o json com a informação: "cd_Classificacao":84*
+*O frontend irá selecionar o serviço que deseja realizar, neste caso será alimentado o json com a informação: "cd_Classificacao":70*
 
 ## 1.3 Dados do Solicitante 
 
-*Nesta etapa iremos verificar os dados do solicitante através dos campos apresentados no frontend, posteriormente será realizado consulta no endpoint /api/parceironegocio/consultar/{documento}/{tipodocumento}*
+*Iremos informar os dados do solicitante, iniciando pelo endpoint (/api/parceironegocio/consultar/{documento}/{tipodocumento}) para validar o tipo de documento e se o mesmo está válido*
 
 
-![image](https://user-images.githubusercontent.com/124386955/221247170-affff746-1ea6-4aaa-8a39-87353f00e77a.png)
+![image](https://user-images.githubusercontent.com/124386955/228866009-1a2b7177-d1e3-4901-8aef-73afecae39d3.png)
+
+*Posteriormente iremos validar a atividade econômica no endpoint (/api/criarprojeto/consultaratividadeeconomica)*
+
+![image](https://user-images.githubusercontent.com/124386955/228866381-2f0f13ae-20a7-442a-b7ea-fede6ba4cab4.png)
+
+*E na sequência sua natureza jurídica no endpoint (/api/criarprojeto/consultarnaturezajuridica)*
+
+![image](https://user-images.githubusercontent.com/124386955/228866541-537f11fc-71fc-472a-9e7c-ee9cb41ae59a.png)
+
 
 
 
 ##  1.4 Dados do Local da Remoção / Deslocamento 
 
-*A partir das informações de endereço do local da remoção ou deslocamento, iremos selecionar a empresa (Endereço > Estado > Município > Empresa) através do front end e com isso iremos nos endpoints (/api/criarprojeto/consultaratividadeeconomica)*
+*Iremos alimentar o json com os dados do local de remoção/Deslocamento, após iremos realizar um post nos endpoints (/api/criarProjeto/validarprojeto)*
 
-![image](https://user-images.githubusercontent.com/124386955/221247396-ed68a84b-04bc-4104-ad2e-9327edc2f134.png)
+![image](https://user-images.githubusercontent.com/124386955/228866690-64b01f18-6fc8-497b-a25f-88c0dfb92798.png)
 
-*e no endpoint (/api/criarprojeto/consultarnaturezajuridica)*
+*Depois iremos bater no endpoint (/api/criarprojeto)*
 
-*Posteriomente iremos consultar o cep no endpoint (/api/internal/getendereco/{cep})*
+![image](https://user-images.githubusercontent.com/124386955/228866821-d9ce20cb-6049-4a17-a632-2ce01d2e541f.png)
 
-*PRINT FALTANDO*
 
- *Na sequência após o json estar montado iremos realizar o post para validar no projeto (/api/criarProjeto/validarprojeto)*
 
 ### Clique para Expandir Lista JSON
 <details><summary>Expandir</summary>
@@ -120,42 +127,26 @@
     "ds_DemandaAtual": "400"  },
   "fg_Conexao": false,
   "id_Subclasse": 1}
-
 ```
 
 </p>
 </details>
 
 
-
-
-![image](https://user-images.githubusercontent.com/124386955/221248482-028a6985-d840-4744-bd4f-f37acd42b282.png)
-
-*Retornando 200 devemos criar o projeto (/api/criarprojeto)*
-
-![image](https://user-images.githubusercontent.com/124386955/221248635-f07f3fa2-9db2-4eaf-9ec6-a34a28ef5515.png)
-
-
-
-
-
-
-
-
-
-
 ##  1.5 Anexar arquivos 
 
 *Nesta etapa devemos anexar os arquivos (/api/arquivos/salvararquivo) solicitados na EF, conforme os prints*
 
-![image](https://user-images.githubusercontent.com/124386955/221248877-920efbbb-d89c-4a24-9738-f9e2b025b1a0.png)
+![image](https://user-images.githubusercontent.com/124386955/228867453-b5d67fe3-3439-4255-a26a-ba36f0ce1bfa.png)
 
-![image](https://user-images.githubusercontent.com/124386955/221248913-f3bb5d10-b2c0-47c0-9ccb-670c7bc559b5.png)
+![image](https://user-images.githubusercontent.com/124386955/228867530-ae49fd17-749d-4e01-9a1b-6496825aecbc.png)
+
+*Após os anexos serem adicionados, devemos finalizar o projeto no endpoint (/api/finalizarprojeto?codigoProjeto={codigoProjeto})*
+
+![image](https://user-images.githubusercontent.com/124386955/228867736-0841342c-e4ec-43c3-8696-d4e943e3b45f.png)
 
 
-*E na sequência realizar um post no endpoint (/api/finalizarprojeto?codigoProjeto={codigoProjeto}) com o código de projeto*
 
-*PRINT FALTANDO*
 
 
 
